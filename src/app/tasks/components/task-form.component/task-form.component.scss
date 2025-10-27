@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 20px auto;
+  padding: 18px;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #333;
+  background: #fffdf8; /* crème très léger */
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(21, 21, 21, 0.06);
+}
+
+/* Form layout */
+form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 120px;
+  align-items: start;
+}
+
+/* Inputs & textarea */
+input[formControlName], textarea[formControlName], input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: white;
+  border-radius: 10px;
+  outline: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+  box-sizing: border-box;
+}
+
+/* Make textarea span full width */
+textarea[formControlName] {
+  grid-column: 1 / -1;
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Number & date inputs style */
+input[type="number"], input[type="date"] {
+  -moz-appearance: textfield;
+}
+
+/* Focus states */
+input:focus, textarea:focus {
+  border-color: #ff7a42; /* accent orange */
+  box-shadow: 0 6px 18px rgba(255,122,66,0.08);
+  transform: translateY(-1px);
+}
+
+/* Placeholder subtle */
+::placeholder {
+  color: #bfb8ad;
+  opacity: 1;
+}
+
+/* Button */
+button {
+  grid-column: 2 / 3;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ff7a42, #e55b2a);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(229,91,42,0.14);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  align-self: center;
+}
+
+/* Disabled state */
+button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Hover/active */
+button:not([disabled]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(229,91,42,0.14);
+}
+
+/* Small screens: stack fields and button */
+@media (max-width: 560px) {
+  :host {
+    margin: 12px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
